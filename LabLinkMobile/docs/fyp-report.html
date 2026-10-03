@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LabLink FYP Report — Copy Content</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --ink: #12263a;
+      --muted: #5a6b7b;
+      --line: #d7e0ea;
+      --paper: #f7fafc;
+      --card: #ffffff;
+      --accent: #1e6f9f;
+      --soft: #e8f3f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Georgia", "Times New Roman", serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #eef5f9 0%, var(--paper) 180px);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(18, 38, 58, 0.96);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+      justify-content: space-between;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    .topbar a { color: #cfe8f7; text-decoration: none; margin-right: 12px; }
+    .topbar a:hover { color: #fff; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 80px; }
+    .notice {
+      background: #fff8e8; border: 1px solid #f0d9a0; border-radius: 10px;
+      padding: 14px 16px; margin-bottom: 24px; font-family: Arial, sans-serif; font-size: 14px;
+    }
+    .page {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 36px 40px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 24px rgba(18, 38, 58, 0.05);
+    }
+    h1, h2, h3, h4 { font-family: Arial, Helvetica, sans-serif; color: var(--ink); }
+    h1 { font-size: 28px; text-align: center; margin: 0 0 8px; }
+    h2 { font-size: 22px; border-bottom: 2px solid var(--accent); padding-bottom: 8px; margin-top: 0; }
+    h3 { font-size: 17px; color: var(--accent); margin-top: 26px; }
+    h4 { font-size: 15px; margin-bottom: 6px; }
+    p { margin: 10px 0 14px; text-align: justify; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; }
+    .sig-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px;
+      font-family: Arial, sans-serif; font-size: 14px;
+    }
+    .sig-line { border-top: 1px solid #333; margin-top: 48px; padding-top: 8px; }
+    .center { text-align: center; }
+    .placeholder { background: #fff3cd; padding: 0 4px; border-radius: 3px; }
+    table {
+      width: 100%; border-collapse: collapse; margin: 14px 0 22px;
+      font-family: Arial, sans-serif; font-size: 13.5px;
+    }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; vertical-align: top; }
+    th { background: var(--soft); text-align: left; }
+    .caption {
+      font-family: Arial, sans-serif; font-size: 13px; font-weight: 700;
+      text-align: center; margin: 8px 0 22px; color: var(--ink);
+    }
+    .fig-box {
+      background: #fbfdff; border: 1px solid var(--line); border-radius: 10px;
+      padding: 16px; margin: 16px 0 8px; overflow-x: auto;
+    }
+    .mermaid { display: flex; justify-content: center; }
+    .toc a { color: var(--accent); text-decoration: none; font-family: Arial, sans-serif; }
+    .toc li { margin: 8px 0; }
+    .copy-hint {
+      font-family: Arial, sans-serif; font-size: 12px; color: var(--muted);
+      margin-bottom: 10px;
+    }
+    @media print {
+      .topbar, .notice { display: none; }
+      .page { box-shadow: none; border: none; page-break-after: always; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <strong>LabLink FYP Report Helper</strong>
+    <nav>
+      <a href="#declaration">Declaration</a>
+      <a href="#certificate">Certificate</a>
+      <a href="#executive">Summary</a>
+      <a href="#ack">Acknowledgement</a>
+      <a href="#abbr">Abbreviations</a>
+      <a href="#toc">TOC</a>
+      <a href="#ch1">Ch.1</a>
+      <a href="#ch2">Ch.2</a>
+      <a href="#ch3">Ch.3</a>
+      <a href="#ch4">Ch.4</a>
+    </nav>
+  </div>
+
+  <div class="wrap">
+    <div class="notice">
+      <strong>How to use:</strong> Fill yellow places like <span class="placeholder">[Student Name 1]</span> with your real names.
+      Copy text into Word. Take screenshots of the diagrams for figures.
+      <br/><strong>Project title:</strong> LabLink — Pakistan Bio-Research Network
+    </div>
+
+    <section class="page" id="declaration">
+      <h1>DECLARATION</h1>
+      <p class="copy-hint">Copy this into the Declaration page</p>
+      <p>
+        We hereby declare that this software, neither whole nor as a part has been copied out from any source.
+        It is further declared that we have developed this software and accompanied report entirely on the basis of our personal efforts.
+        If any part of this project is proved to be copied out from any source or found to be reproduction of some other,
+        we will stand by the consequences. No portion of the work presented has been submitted for any application for any other degree or qualification of this or any other university or institute of learning.
+      </p>
+      <div class="sig-row">
+        <div>
+          <div><strong><span class="placeholder">[Student Name 1]</span></strong></div>
+          <div class="sig-line">Signature</div>
+          <div>Registration: <span class="placeholder">[CIIT/FAXX-BCS-000]</span></div>
+        </div>
+        <div>
+          <div><strong><span class="placeholder">[Student Name 2]</span></strong></div>
+          <div class="sig-line">Signature</div>
+          <div>Registration: <span class="placeholder">[CIIT/FAXX-BCS-000]</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="certificate">
+      <h1>CERTIFICATE OF APPROVAL</h1>
+      <p>
+        It is to certify that the final year project of BS (CS)
+        <strong>“LabLink — Pakistan Bio-Research Network”</strong>
+        was developed by
+        <strong><span class="placeholder">[STUDENT 1 NAME]</span></strong>
+        (<span class="placeholder">[CIIT/FAXX-BCS/SE/TN-000]</span>)
+        and
+        <strong><span class="placeholder">[STUDENT 2 NAME]</span></strong>
+        (<span class="placeholder">[CIIT/FAXX-BCS/SE/TN-000]</span>)
+        under the supervision of
+        <strong><span class="placeholder">[SUPERVISOR NAME]</span></strong>
+        and co-supervisor
+        <strong><span class="placeholder">[CO-SUPERVISOR NAME]</span></strong>
+        and that in their opinion; it is fully adequate, in scope and quality for the degree of Bachelors of Science in Computer Sciences.
+      </p>
+      <div style="margin-top:56px; font-family:Arial,sans-serif;">
+        <div class="sig-line" style="max-width:320px;">Supervisor</div>
+        <div class="sig-line" style="max-width:320px; margin-top:56px;">External Examiner</div>
+        <div class="sig-line" style="max-width:320px; margin-top:56px;">Head of Department<br/>(Department of Computer Science)</div>
+      </div>
+    </section>
+
+    <section class="page" id="executive">
+      <h1>EXECUTIVE SUMMARY</h1>
+      <p>
+        Finding a good lab for a biological test is still hard for many students in Pakistan.
+        People usually call labs one by one, ask for prices on the phone, and then wait without a clear idea of what stage their sample is in.
+        That process wastes time, and there is often no proper record of who promised what.
+      </p>
+      <p>
+        Our project, <strong>LabLink</strong>, tries to fix this in a practical way.
+        It is a mobile app where a student can post a test request, labs can send bids with their own prices and timelines, and the student can pick the offer that fits best.
+        After booking, both sides can follow the order status, share results digitally, and ask for report delivery if needed.
+        Lab owners manage their profile and bookings inside the same app, and an admin checks new labs before they can take part in bidding.
+      </p>
+      <p>
+        We built the phone side with <strong>React Native (Expo)</strong> and the server with <strong>Python FastAPI</strong>.
+        Data is kept in a <strong>SQLite</strong> database.
+        For signup and password reset, the system sends a one-time code to the user’s email through Gmail.
+        In short, LabLink brings students, labs, and admins onto one platform so lab work can be requested, compared, booked, and tracked more clearly than the old manual routine.
+      </p>
+    </section>
+
+    <section class="page" id="ack">
+      <h1>ACKNOWLEDGEMENT</h1>
+      <p>
+        All praise is to Almighty Allah who bestowed upon us a minute portion of His boundless knowledge by virtue of which we were able to accomplish this challenging task.
+      </p>
+      <p>
+        We are sincerely thankful to our supervisor
+        <strong><span class="placeholder">[Supervisor Name]</span></strong>
+        and co-supervisor
+        <strong><span class="placeholder">[Co-Supervisor Name]</span></strong>.
+        Their guidance, feedback, and patience helped us finish this project when things got stuck.
+        We also thank our parents and families for their continuous support and for teaching us to stay honest and keep working.
+      </p>
+      <div class="sig-row">
+        <div>
+          <strong><span class="placeholder">[Student Name 1]</span></strong>
+          <div class="sig-line">Signature</div>
+        </div>
+        <div>
+          <strong><span class="placeholder">[Student Name 2]</span></strong>
+          <div class="sig-line">Signature</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="abbr">
+      <h1>ABBREVIATIONS</h1>
+      <table>
+        <thead><tr><th>Abbreviation</th><th>Full Form</th></tr></thead>
+        <tbody>
+          <tr><td>API</td><td>Application Programming Interface</td></tr>
+          <tr><td>REST</td><td>Representational State Transfer</td></tr>
+          <tr><td>OTP</td><td>One-Time Password</td></tr>
+          <tr><td>SMTP</td><td>Simple Mail Transfer Protocol</td></tr>
+          <tr><td>JWT</td><td>JSON Web Token</td></tr>
+          <tr><td>SRS</td><td>Software Requirements Specification</td></tr>
+          <tr><td>SDD</td><td>Software Design Description</td></tr>
+          <tr><td>SDLC</td><td>Software Development Life Cycle</td></tr>
+          <tr><td>OOP</td><td>Object-Oriented Programming</td></tr>
+          <tr><td>UI</td><td>User Interface</td></tr>
+          <tr><td>ORM</td><td>Object-Relational Mapping</td></tr>
+          <tr><td>HTTP</td><td>Hypertext Transfer Protocol</td></tr>
+          <tr><td>JSON</td><td>JavaScript Object Notation</td></tr>
+          <tr><td>APK</td><td>Android Package Kit</td></tr>
+          <tr><td>LAN</td><td>Local Area Network</td></tr>
+          <tr><td>DB</td><td>Database</td></tr>
+        </tbody>
+      </table>
+      <p class="caption">Table A.1: List of Abbreviations</p>
+    </section>
+
+    <section class="page" id="toc">
+      <h1>TABLE OF CONTENTS</h1>
+      <ol class="toc">
+        <li><a href="#ch1">Introduction</a>
+          <ol>
+            <li>Brief</li>
+            <li>Relevance to Course Modules</li>
+            <li>Project Background</li>
+            <li>Literature Review</li>
+            <li>Analysis from Literature Review</li>
+            <li>Methodology and Software Lifecycle
+              <ol><li>Rationale behind Selected Methodology</li></ol>
+            </li>
+          </ol>
+        </li>
+        <li><a href="#ch2">Problem Definition</a>
+          <ol>
+            <li>Problem Statement</li>
+            <li>Deliverables and Development Requirements</li>
+            <li>Current System</li>
+          </ol>
+        </li>
+        <li><a href="#ch3">Requirement Analysis</a>
+          <ol>
+            <li>Use Cases Diagram(s)</li>
+            <li>Detailed Use Case</li>
+            <li>Functional Requirements</li>
+            <li>Non-Functional Requirements</li>
+          </ol>
+        </li>
+        <li><a href="#ch4">Design and Architecture</a>
+          <ol>
+            <li>System Architecture</li>
+            <li>Data Representation</li>
+            <li>Process Flow / Representation</li>
+            <li>Design Models</li>
+          </ol>
+        </li>
+      </ol>
+
+      <h2>LIST OF FIGURES</h2>
+      <ul>
+        <li>Fig 2.1 How LabLink connects students, labs, and admin</li>
+        <li>Fig 3.1 Use Case Diagram — LabLink</li>
+        <li>Fig 4.1 System Architecture</li>
+        <li>Fig 4.2 Entity Relationship Diagram</li>
+        <li>Fig 4.3 Registration and Email OTP Flow</li>
+        <li>Fig 4.4 Bidding and Booking Flow</li>
+        <li>Fig 4.5 Backend Class Design</li>
+      </ul>
+
+      <h2>LIST OF TABLES</h2>
+      <ul>
+        <li>Table 1.1 Tools and Technologies</li>
+        <li>Table 1.2 Link with Course Modules</li>
+        <li>Table 3.1 Use Case — Student Creates Test Request</li>
+        <li>Table 3.2 Use Case — Lab Places Bid</li>
+        <li>Table 3.3 Use Case — Admin Approves Lab</li>
+        <li>Table 3.4 Functional Requirements</li>
+        <li>Table 3.5 Non-Functional Requirements</li>
+        <li>Table 4.1 Main Database Tables</li>
+        <li>Table 4.2 Important API Endpoints</li>
+      </ul>
+    </section>
+
+    <section class="page" id="ch1">
+      <h2>1. Introduction</h2>
+      <p>
+        This chapter gives a quick picture of what LabLink is, why we chose this idea, how it connects with our CS courses,
+        and which development approach we followed while building it.
+      </p>
+
+      <h3>1.1 Brief</h3>
+      <p>
+        <strong>LabLink</strong> is our final year project: a mobile app for bio-research lab services in Pakistan.
+        A student can ask for a test, labs can reply with bids, and after one bid is accepted the order can be tracked until the report is ready.
+        We made the app in <strong>JavaScript using React Native (Expo)</strong>.
+        The server side is in <strong>Python with FastAPI</strong>, and we store records in <strong>SQLite</strong>.
+        Signup and password recovery use an email OTP.
+        The rest of this report explains the problem, requirements, and design of the system we built.
+      </p>
+
+      <h3>1.2 Relevance to Course Modules</h3>
+      <table>
+        <thead><tr><th>Course Module</th><th>How it helped / where we used it</th></tr></thead>
+        <tbody>
+          <tr><td>Object-Oriented Programming</td><td>We used classes for users, labs, bookings, and related schemas on the backend</td></tr>
+          <tr><td>Database Systems</td><td>We designed related tables and stored real app data in SQLite</td></tr>
+          <tr><td>Software Engineering</td><td>Requirements, use cases, and step-by-step building of features</td></tr>
+          <tr><td>Web / API concepts</td><td>REST API, JSON messages, login and other endpoints</td></tr>
+          <tr><td>Mobile Application Development</td><td>Screens, navigation, and calling the API from the phone</td></tr>
+          <tr><td>Computer Networks</td><td>Phone and PC talking over hotspot/LAN, ports, firewall issues we faced in testing</td></tr>
+          <tr><td>Information Security basics</td><td>Hashed passwords, OTP email, JWT for logged-in sessions</td></tr>
+        </tbody>
+      </table>
+      <p class="caption">Table 1.2: Link with Course Modules</p>
+
+      <h3>1.3 Project Background</h3>
+      <p>
+        Lab testing is common for coursework and research, but matching a student with the right lab is still mostly informal.
+        The idea behind LabLink is simple: treat lab selection like a small marketplace.
+        The student posts what test is needed. Labs that can do the work send offers.
+        Once an offer is accepted, the work becomes a booking with clear status steps
+        (from requested and confirmed, through testing, up to report ready and completed).
+        We focused on an Android release app that talks to our own API, so the system can be demonstrated without depending on Metro during normal use.
+      </p>
+
+      <h3>1.4 Literature Review</h3>
+      <p>
+        From what we studied, many health or lab systems are built around fixed appointments or fixed price lists.
+        Some are only websites, and many are meant for hospitals rather than university students looking for research tests.
+        Marketplace-style apps in other fields show that a request–bid–accept pattern helps users compare options more fairly.
+        For security, email OTP and stronger password rules are common advice for signup systems.
+        Using a REST API between a mobile app and a backend is also a normal way to keep the client and server separate.
+      </p>
+
+      <h3>1.5 Analysis from Literature Review (in the context of your project)</h3>
+      <p>
+        LabLink is closer to a bidding marketplace than to a hospital booking portal.
+        What we added for our case is admin approval of labs, a technique list suited to lab work, urgency options,
+        result upload, and separate home screens for student, lab, and admin.
+        So the project is not only “another booking app”; it is shaped around how students and labs actually negotiate and follow up on tests.
+      </p>
+
+      <h3>1.6 Methodology and Software Lifecycle for This Project</h3>
+      <p>
+        We did not build everything in one go. We worked in small cycles: first login and roles, then lab registration and admin approval,
+        then bidding and bookings, then OTP email and password rules, and finally the release APK for phone testing.
+        On the backend we used an object-oriented style for the main data models.
+      </p>
+
+      <h4>1.6.1 Rationale behind Selected Methodology</h4>
+      <p>
+        An iterative style suited us because new needs appeared while we were coding (for example email OTP and forgot password).
+        OOP made sense on the server because the system is full of clear objects—users, labs, bids, bookings—and frameworks like SQLAlchemy and Pydantic already work with classes.
+        That made the backend easier to organize than putting all logic in one place.
+      </p>
+
+      <table>
+        <thead><tr><th>Part of system</th><th>Technology</th><th>Why we used it</th></tr></thead>
+        <tbody>
+          <tr><td>Mobile app</td><td>JavaScript, React Native, Expo</td><td>To build Android screens and navigation</td></tr>
+          <tr><td>Backend</td><td>Python, FastAPI, Uvicorn</td><td>To handle API requests and business rules</td></tr>
+          <tr><td>Database</td><td>SQLite with SQLAlchemy</td><td>To save users, labs, bids, and bookings</td></tr>
+          <tr><td>Email OTP</td><td>Gmail SMTP (App Password)</td><td>To send verification codes for signup and reset</td></tr>
+          <tr><td>Security</td><td>Password hashing, JWT</td><td>To protect accounts and keep sessions safe</td></tr>
+        </tbody>
+      </table>
+      <p class="caption">Table 1.1: Tools and Technologies</p>
+    </section>
+
+    <section class="page" id="ch2">
+      <h2>2. Problem Definition</h2>
+      <p>
+        Here we state the problem in plain words, list what we planned to deliver, and describe how things work today without LabLink.
+      </p>
+
+      <h3>2.1 Problem Statement</h3>
+      <p>
+        Students and researchers often need lab tests but do not have an easy way to find labs, compare offers, and track progress in one place.
+        Most of the work happens through calls and personal contacts.
+        Because of that, prices are unclear, there is no open bidding, and there is little digital proof of the full order journey.
+        We needed a mobile system where students can post requests, approved labs can bid, bookings can be tracked, and an admin can keep labs under check.
+      </p>
+
+      <h3>2.2 Deliverables and Development Requirements</h3>
+      <ul>
+        <li>Android app (release APK) with Student, Lab, and Admin roles</li>
+        <li>Backend REST API for login, OTP, bidding, bookings, and admin tasks</li>
+        <li>Database for users, labs, requests, bids, bookings, and reviews</li>
+        <li>Email OTP for account verification and forgot password</li>
+        <li>Rules for strong passwords and allowed email domains</li>
+        <li>This project report covering analysis and design</li>
+      </ul>
+      <p>
+        To build and test it we needed Node/Expo tools, a Python environment, JDK for Android builds,
+        a Gmail App Password for OTP mail, and a way for the phone to reach the PC (hotspot or same network).
+      </p>
+
+      <h3>2.3 Current System (if applicable)</h3>
+      <p>
+        Right now, a student usually contacts labs separately and waits for verbal quotes.
+        There is no shared board where many labs can bid on the same request, and status updates are mostly informal.
+        Lab approval, if it exists at all, is also offline.
+        LabLink is our attempt to move this whole flow into one app.
+      </p>
+
+      <div class="fig-box">
+        <div class="mermaid">
+flowchart LR
+  S[Student] -->|Posts test request| P[LabLink]
+  L[Labs] -->|Send bids| P
+  A[Admin] -->|Approves labs| P
+  P -->|Booking and tracking| S
+  P -->|Orders and uploads| L
+        </div>
+      </div>
+      <p class="caption">Figure 2.1: How LabLink connects students, labs, and admin</p>
+    </section>
+
+    <section class="page" id="ch3">
+      <h2>3. Requirement Analysis</h2>
+      <p>
+        This chapter covers what the system should do. We show the main use cases, explain a few of them in detail,
+        and then list functional and non-functional requirements.
+      </p>
+
+      <h3>3.1 Use Cases Diagram(s)</h3>
+      <div class="fig-box">
+        <div class="mermaid">
+flowchart TB
+  subgraph Actors
+    ST[Student]
+    LB[Lab Owner]
+    AD[Admin]
+  end
+  subgraph System[LabLink System]
+    UC1[Register / Login with OTP]
+    UC2[Create Test Request]
+    UC3[View Bids and Accept]
+    UC4[Track Booking / Results]
+    UC5[Register Lab Profile]
+    UC6[Place Bid]
+    UC7[Manage Booking Status]
+    UC8[Upload Result File]
+    UC9[Approve / Reject Labs]
+    UC10[Manage Users Bookings Reviews]
+    UC11[Forgot Password via OTP]
+  end
+  ST --> UC1
+  ST --> UC2
+  ST --> UC3
+  ST --> UC4
+  ST --> UC11
+  LB --> UC1
+  LB --> UC5
+  LB --> UC6
+  LB --> UC7
+  LB --> UC8
+  LB --> UC11
+  AD --> UC1
+  AD --> UC9
+  AD --> UC10
+        </div>
+      </div>
+      <p class="caption">Figure 3.1: Use Case Diagram — LabLink</p>
+
+      <h3>3.2 Detailed Use Case</h3>
+      <table>
+        <tr><th>Field</th><th>Description</th></tr>
+        <tr><td>Use Case Name</td><td>Create Test Request</td></tr>
+        <tr><td>Actor</td><td>Student</td></tr>
+        <tr><td>Precondition</td><td>Student has already signed up, verified email, and logged in</td></tr>
+        <tr><td>Main Flow</td><td>1. Student opens Create Request<br/>2. Chooses the test / urgency and adds notes if needed<br/>3. Submits the form<br/>4. System saves the request as open<br/>5. Labs can now see it and bid</td></tr>
+        <tr><td>Postcondition</td><td>A new open request is waiting for bids</td></tr>
+        <tr><td>Alternative</td><td>If some field is missing or invalid, the app shows an error</td></tr>
+      </table>
+      <p class="caption">Table 3.1: Use Case — Student Creates Test Request</p>
+
+      <table>
+        <tr><th>Field</th><th>Description</th></tr>
+        <tr><td>Use Case Name</td><td>Place Bid</td></tr>
+        <tr><td>Actor</td><td>Lab Owner</td></tr>
+        <tr><td>Precondition</td><td>Lab profile is created and approved by admin</td></tr>
+        <tr><td>Main Flow</td><td>1. Lab opens Open Requests<br/>2. Picks a request<br/>3. Enters price, time, and notes<br/>4. System saves the bid</td></tr>
+        <tr><td>Postcondition</td><td>Student can see this bid on that request</td></tr>
+        <tr><td>Alternative</td><td>If the lab is not approved yet, bidding is blocked</td></tr>
+      </table>
+      <p class="caption">Table 3.2: Use Case — Lab Places Bid</p>
+
+      <table>
+        <tr><th>Field</th><th>Description</th></tr>
+        <tr><td>Use Case Name</td><td>Approve Lab</td></tr>
+        <tr><td>Actor</td><td>Admin</td></tr>
+        <tr><td>Precondition</td><td>Admin is logged in and a lab is waiting for review</td></tr>
+        <tr><td>Main Flow</td><td>1. Admin opens Manage Labs<br/>2. Checks the lab details<br/>3. Approves or rejects<br/>4. System updates the status</td></tr>
+        <tr><td>Postcondition</td><td>Approved labs can start bidding</td></tr>
+      </table>
+      <p class="caption">Table 3.3: Use Case — Admin Approves Lab</p>
+
+      <h3>3.3 Functional Requirements</h3>
+      <table>
+        <thead><tr><th>ID</th><th>What the system should do</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>FR-01</td><td>Allow signup with email OTP verification</td><td>High</td></tr>
+          <tr><td>FR-02</td><td>Allow only gmail.com, outlook.com, yahoo.com, and icloud.com emails for new accounts</td><td>High</td></tr>
+          <tr><td>FR-03</td><td>Ask for a strong password (at least 6 characters, upper, lower, number, special character)</td><td>High</td></tr>
+          <tr><td>FR-04</td><td>Support forgot password using OTP and then a new password</td><td>High</td></tr>
+          <tr><td>FR-05</td><td>Support three roles: Student, Lab, and Admin</td><td>High</td></tr>
+          <tr><td>FR-06</td><td>Let students create requests and see bids</td><td>High</td></tr>
+          <tr><td>FR-07</td><td>Let students accept a bid and create a booking</td><td>High</td></tr>
+          <tr><td>FR-08</td><td>Let labs register and wait for admin approval</td><td>High</td></tr>
+          <tr><td>FR-09</td><td>Let approved labs place bids</td><td>High</td></tr>
+          <tr><td>FR-10</td><td>Let labs update booking status and upload result files</td><td>High</td></tr>
+          <tr><td>FR-11</td><td>Let admin approve labs and manage users, bookings, and reviews</td><td>High</td></tr>
+          <tr><td>FR-12</td><td>Show basic stats on each role’s home screen</td><td>Medium</td></tr>
+          <tr><td>FR-13</td><td>Support delivery request and simple tracking fields</td><td>Medium</td></tr>
+        </tbody>
+      </table>
+      <p class="caption">Table 3.4: Functional Requirements</p>
+
+      <h3>3.4 Non-Functional Requirements</h3>
+      <table>
+        <thead><tr><th>ID</th><th>Requirement</th><th>Type</th></tr></thead>
+        <tbody>
+          <tr><td>NFR-01</td><td>Main actions should feel reasonably fast on local Wi-Fi / hotspot</td><td>Performance</td></tr>
+          <tr><td>NFR-02</td><td>Passwords must be hashed; OTP should arrive by email, not shown on screen</td><td>Security</td></tr>
+          <tr><td>NFR-03</td><td>App should be easy to use on normal Android phones, with a clear bottom menu</td><td>Usability</td></tr>
+          <tr><td>NFR-04</td><td>Auth, database, and email code should stay in separate modules</td><td>Maintainability</td></tr>
+          <tr><td>NFR-05</td><td>Release APK should work without Metro running on the PC</td><td>Deployment</td></tr>
+          <tr><td>NFR-06</td><td>More than one phone should be able to use the same backend during demo</td><td>Local scale</td></tr>
+        </tbody>
+      </table>
+      <p class="caption">Table 3.5: Non-Functional Requirements</p>
+    </section>
+
+    <section class="page" id="ch4">
+      <h2>4. Design and Architecture</h2>
+      <p>
+        This chapter explains how LabLink is put together: the overall architecture, how data is stored,
+        how the main processes move step by step, and how we modeled classes on the backend.
+      </p>
+
+      <h3>4.1 System Architecture</h3>
+      <p>
+        We used a simple three-layer setup.
+        The phone app is the front layer.
+        FastAPI is the middle layer where rules and API routes live.
+        SQLite is the data layer.
+        The app does not open the database itself; it only calls the API on port 8000.
+      </p>
+      <div class="fig-box">
+        <div class="mermaid">
+flowchart TB
+  subgraph Client[Presentation Layer]
+    APP[React Native App<br/>Student / Lab / Admin screens]
+  end
+  subgraph Server[Application Layer]
+    API[FastAPI on port 8000]
+    AUTH[Login, JWT, Email OTP]
+    BIZ[Bidding, Booking, Admin logic]
+  end
+  subgraph Data[Data Layer]
+    DB[(SQLite database)]
+  end
+  MAIL[Gmail SMTP]
+  APP -->|HTTP JSON| API
+  API --> AUTH
+  API --> BIZ
+  AUTH --> MAIL
+  AUTH --> DB
+  BIZ --> DB
+        </div>
+      </div>
+      <p class="caption">Figure 4.1: System Architecture</p>
+
+      <table>
+        <thead><tr><th>API call</th><th>What it is for</th></tr></thead>
+        <tbody>
+          <tr><td>POST /auth/send-otp</td><td>Send signup OTP to email</td></tr>
+          <tr><td>POST /auth/verify-otp</td><td>Check OTP and create the account</td></tr>
+          <tr><td>POST /auth/login</td><td>Login and get access token</td></tr>
+          <tr><td>POST /auth/forgot-password/*</td><td>OTP, verify email, then reset password</td></tr>
+          <tr><td>Student / Lab / Admin routes</td><td>Requests, bids, bookings, reviews, stats</td></tr>
+        </tbody>
+      </table>
+      <p class="caption">Table 4.2: Important API Endpoints</p>
+
+      <h3>4.2 Data Representation [Diagram + Description]</h3>
+      <p>
+        We stored data in related tables because the pieces depend on each other.
+        A student creates requests, labs place bids on those requests, and accepting a bid creates a booking.
+        Reviews are linked to bookings. This keeps the data neat and easier to query for dashboards.
+      </p>
+      <div class="fig-box">
+        <div class="mermaid">
+erDiagram
+  USER ||--o{ LAB : owns
+  USER ||--o{ TEST_REQUEST : creates
+  USER ||--o{ BOOKING : student_of
+  LAB ||--o{ BID : places
+  TEST_REQUEST ||--o{ BID : receives
+  BOOKING ||--o| REVIEW : has
+  LAB ||--o{ BOOKING : fulfills
+  USER {
+    int id
+    string full_name
+    string email
+    string role
+  }
+  LAB {
+    int id
+    string name
+    string city
+    string status
+    int owner_id
+  }
+  TEST_REQUEST {
+    int id
+    int student_id
+    string technique
+    string status
+  }
+  BID {
+    int id
+    int request_id
+    int lab_id
+    float price
+    string status
+  }
+  BOOKING {
+    int id
+    int student_id
+    int lab_id
+    string status
+  }
+  REVIEW {
+    int id
+    int booking_id
+    int rating
+  }
+        </div>
+      </div>
+      <p class="caption">Figure 4.2: Entity Relationship Diagram</p>
+
+      <table>
+        <thead><tr><th>Table</th><th>Important fields</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>users</td><td>id, full_name, email, password_hash, role</td><td>Accounts</td></tr>
+          <tr><td>labs</td><td>id, name, city, techniques, status, owner_id</td><td>Lab profiles</td></tr>
+          <tr><td>test_requests</td><td>id, student_id, technique, urgency, status</td><td>Student needs</td></tr>
+          <tr><td>bids</td><td>id, request_id, lab_id, price, status</td><td>Lab offers</td></tr>
+          <tr><td>bookings</td><td>id, student_id, lab_id, status, result files</td><td>Orders and results</td></tr>
+          <tr><td>reviews</td><td>id, booking_id, rating, comment</td><td>Feedback</td></tr>
+        </tbody>
+      </table>
+      <p class="caption">Table 4.1: Main Database Tables</p>
+
+      <h3>4.3 Process Flow / Representation</h3>
+      <div class="fig-box">
+        <div class="mermaid">
+sequenceDiagram
+  participant U as Phone App
+  participant A as FastAPI
+  participant E as Gmail
+  participant D as SQLite
+  U->>A: Ask for signup OTP
+  A->>D: Make sure email is new
+  A->>E: Send OTP email
+  E-->>U: User reads code from inbox
+  U->>A: Submit OTP
+  A->>D: Save new user
+  A-->>U: Account created
+        </div>
+      </div>
+      <p class="caption">Figure 4.3: Registration and Email OTP Flow</p>
+
+      <div class="fig-box">
+        <div class="mermaid">
+flowchart TD
+  A[Student creates request] --> B[Labs see open requests]
+  B --> C[Lab sends a bid]
+  C --> D[Student compares bids]
+  D --> E[Student accepts one bid]
+  E --> F[Booking is created]
+  F --> G[Lab updates status]
+  G --> H[Result upload / delivery]
+  H --> I[Student tracks and can review]
+        </div>
+      </div>
+      <p class="caption">Figure 4.4: Bidding and Booking Flow</p>
+
+      <h3>4.4 Design Models [along with descriptions]</h3>
+      <p>
+        On the backend we used classes for the main records.
+        Database models inherit from SQLAlchemy <code>Base</code>, and request/response shapes inherit from Pydantic <code>BaseModel</code>.
+        That gave us a clear place for each entity’s fields and helped validate API input.
+      </p>
+      <div class="fig-box">
+        <div class="mermaid">
+classDiagram
+  class Base
+  class BaseModel
+  class User {
+    +id
+    +full_name
+    +email
+    +password_hash
+    +role
+  }
+  class Lab {
+    +id
+    +name
+    +city
+    +status
+    +owner_id
+  }
+  class Booking {
+    +id
+    +student_id
+    +lab_id
+    +status
+  }
+  class UserCreate {
+    +full_name
+    +email
+    +password
+    +role
+  }
+  Base <|-- User
+  Base <|-- Lab
+  Base <|-- Booking
+  BaseModel <|-- UserCreate
+        </div>
+      </div>
+      <p class="caption">Figure 4.5: Backend Class Design</p>
+
+      <p>
+        In the mobile app we mostly used function components, which is normal in modern React Native.
+        Screens, navigators, shared buttons, AuthContext, and the API helper file keep the UI code organized.
+        After login, the app opens the navigator that matches the user’s role (student, lab, or admin).
+      </p>
+    </section>
+
+    <section class="page">
+      <h2>Before you paste into Word</h2>
+      <ol>
+        <li>Replace every <span class="placeholder">yellow placeholder</span>.</li>
+        <li>Use project title: <em>LabLink — Pakistan Bio-Research Network</em>.</li>
+        <li>Screenshot the figures and keep the same figure numbers.</li>
+        <li>Copy tables as they are; fix TOC page numbers at the end.</li>
+      </ol>
+      <p class="center" style="margin-top:40px;color:#5a6b7b;font-family:Arial,sans-serif;">
+        End of report content
+      </p>
+    </section>
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      themeVariables: {
+        primaryColor: "#e8f3f9",
+        primaryTextColor: "#12263a",
+        primaryBorderColor: "#1e6f9f",
+        lineColor: "#5a6b7b",
+        secondaryColor: "#f7fafc",
+        tertiaryColor: "#ffffff"
+      }
+    });
+  </script>
+</body>
+</html>

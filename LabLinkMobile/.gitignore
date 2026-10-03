@@ -1,0 +1,31 @@
+# Expo / React Native
+.expo/
+dist/
+web-build/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# Dependencies
+node_modules/
+
+# Native (if prebuild is used)
+android/
+ios/
+
+# Env / OS
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+npm-debug.*
+
+# Metro
+.metro-health-check*
+
+# TypeScript
+*.tsbuildinfo
