@@ -1,7 +1,7 @@
-"""Full lab test catalog mirrored from the mobile app."""
+"""Catalog of lab tests / techniques with base (minimum) prices in PKR."""
 
 URGENCY_MULTIPLIERS = {
-    "NORMAL": 1,
+    "NORMAL": 1.0,
     "PRIORITY": 1.35,
     "URGENT": 1.75,
 }
@@ -11,31 +11,6 @@ URGENCY_HINTS = {
     "PRIORITY": "Faster — higher fee",
     "URGENT": "Rush / ~1 day — highest fee",
 }
-
-def estimate_price(min_price, urgency="NORMAL"):
-    key = str(urgency or "NORMAL").upper()
-    mult = URGENCY_MULTIPLIERS.get(key, URGENCY_MULTIPLIERS["NORMAL"])
-    return int(round(float(min_price) * mult))
-
-def find_technique(name: str):
-    if not name:
-        return None
-    needle = name.strip().lower()
-    for item in TECHNIQUE_CATALOG:
-        if item["name"].lower() == needle:
-            return item
-    for item in TECHNIQUE_CATALOG:
-        if needle in item["name"].lower():
-            return item
-    return None
-
-def with_urgency_prices(urgency="NORMAL"):
-    out = []
-    for item in TECHNIQUE_CATALOG:
-        row = dict(item)
-        row["estimated_price"] = estimate_price(item["min_price"], urgency)
-        out.append(row)
-    return out
 
 TECHNIQUE_CATALOG = [
     {
@@ -22107,3 +22082,25 @@ TECHNIQUE_CATALOG = [
         "description": "Code: 7005",
     },
 ]
+
+
+def estimate_price(min_price, urgency="NORMAL"):
+    key = str(urgency or "NORMAL").upper()
+    mult = URGENCY_MULTIPLIERS.get(key, URGENCY_MULTIPLIERS["NORMAL"])
+    return int(round(float(min_price) * mult))
+
+
+def find_technique(name):
+    """Return catalog entry matching name (case-insensitive), or None."""
+    if not name:
+        return None
+    needle = str(name).strip().lower()
+    for item in TECHNIQUE_CATALOG:
+        if item.get("name", "").strip().lower() == needle:
+            return item
+        if item.get("id", "").strip().lower() == needle:
+            return item
+        if item.get("code", "").strip().lower() == needle:
+            return item
+    return None
+

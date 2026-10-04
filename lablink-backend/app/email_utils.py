@@ -19,17 +19,37 @@ def generate_otp(length: int = 6) -> str:
     return "".join(random.choices(string.digits, k=length))
 
 
-def send_otp_email(to_email: str, otp: str, full_name: str = "") -> bool:
+def send_otp_email(
+    to_email: str,
+    otp: str,
+    full_name: str = "",
+    purpose: str = "verify",
+) -> bool:
+    is_reset = purpose == "reset"
+    subject = "LabLink — Password Reset Code" if is_reset else "LabLink — Your Verification Code"
+    purpose_line = (
+        "Use this code to verify your email and reset your password:"
+        if is_reset
+        else "Your verification code is:"
+    )
     if not _real_smtp_configured():
-        print("\n" + "="*50)
-        print(f"  OTP VERIFICATION CODE")
-        print(f"  Email : {to_email}")
-        print(f"  Code  : {otp}")
-        print("="*50 + "\n")
+        import sys
+        msg = (
+            "\n"
+            + "=" * 50
+            + "\n"
+            + ("  PASSWORD RESET OTP\n" if is_reset else "  OTP VERIFICATION CODE\n")
+            + f"  Email : {to_email}\n"
+            + f"  Code  : {otp}\n"
+            + "=" * 50
+            + "\n"
+        )
+        print(msg, flush=True)
+        sys.stdout.flush()
         return True
     try:
         msg = MIMEMultipart("alternative")
-        msg["Subject"] = "LabLink — Your Verification Code"
+        msg["Subject"] = subject
         msg["From"] = f"LabLink <{GMAIL_USER}>"
         msg["To"] = to_email
 
@@ -41,7 +61,7 @@ def send_otp_email(to_email: str, otp: str, full_name: str = "") -> bool:
           </div>
           <div style="padding:28px 0;">
             <p style="color:#374151;font-size:15px;">Hi <b>{full_name or to_email}</b>,</p>
-            <p style="color:#374151;font-size:15px;">Your verification code is:</p>
+            <p style="color:#374151;font-size:15px;">{purpose_line}</p>
             <div style="text-align:center;margin:24px 0;">
               <span style="font-size:40px;font-weight:900;letter-spacing:12px;color:#0a4a3a;background:#ecfdf5;padding:16px 28px;border-radius:10px;border:2px dashed #6ee7b7;">{otp}</span>
             </div>

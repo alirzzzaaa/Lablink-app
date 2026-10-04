@@ -43,6 +43,7 @@ labs = [
     {
         "name": "BioTech Research Lab",
         "city": "Islamabad",
+        "address": "Blue Area, Jinnah Avenue, Islamabad",
         "techniques": "PCR,Gel Electrophoresis,Western Blot",
         "price_per_test": 3500.0,
         "turnaround_days": 5,
@@ -54,6 +55,7 @@ labs = [
     {
         "name": "Genomics Core Lab",
         "city": "Lahore",
+        "address": "Jail Road, Lahore",
         "techniques": "DNA Sequencing,PCR,CRISPR",
         "price_per_test": 7500.0,
         "turnaround_days": 7,
@@ -65,6 +67,7 @@ labs = [
     {
         "name": "Chemistry Analysis Lab",
         "city": "Karachi",
+        "address": "Clifton Block 5, Karachi",
         "techniques": "HPLC,GC-MS,Titration",
         "price_per_test": 4200.0,
         "turnaround_days": 4,
@@ -76,6 +79,7 @@ labs = [
     {
         "name": "Molecular Biology Lab",
         "city": "Islamabad",
+        "address": "H-12 NUST Campus, Islamabad",
         "techniques": "XRD,SEM,TEM",
         "price_per_test": 6000.0,
         "turnaround_days": 10,
@@ -87,6 +91,7 @@ labs = [
     {
         "name": "NanoMat Research Center",
         "city": "Rawalpindi",
+        "address": "Saddar, Rawalpindi",
         "techniques": "SEM,XRD,AFM",
         "price_per_test": 5500.0,
         "turnaround_days": 6,
@@ -98,6 +103,7 @@ labs = [
     {
         "name": "CUI Biochemistry Lab",
         "city": "Islamabad",
+        "address": "COMSATS Park Road, Islamabad",
         "techniques": "ELISA,Western Blot,Flow Cytometry",
         "price_per_test": 3000.0,
         "turnaround_days": 3,
@@ -109,6 +115,7 @@ labs = [
     {
         "name": "NUST Proteomics Lab",
         "city": "Islamabad",
+        "address": "SEECS Building, NUST H-12, Islamabad",
         "techniques": "Mass Spectrometry,HPLC,2D-PAGE",
         "price_per_test": 8000.0,
         "turnaround_days": 8,
@@ -120,6 +127,7 @@ labs = [
     {
         "name": "Punjab Analytical Lab",
         "city": "Lahore",
+        "address": "Ferozepur Road, Lahore",
         "techniques": "HPLC,AAS,ICP-MS",
         "price_per_test": 4800.0,
         "turnaround_days": 5,
@@ -131,6 +139,7 @@ labs = [
     {
         "name": "Karachi Genomics Institute",
         "city": "Karachi",
+        "address": "Gulshan-e-Iqbal, Karachi",
         "techniques": "DNA Sequencing,SNP Genotyping,PCR",
         "price_per_test": 9000.0,
         "turnaround_days": 9,
@@ -142,6 +151,7 @@ labs = [
     {
         "name": "Peshawar BioScience Lab",
         "city": "Peshawar",
+        "address": "University Road, Peshawar",
         "techniques": "PCR,Microscopy,Culture",
         "price_per_test": 2500.0,
         "turnaround_days": 4,
@@ -157,6 +167,13 @@ for l in labs:
     if not exists:
         db.add(models.Lab(**l))
         print(f"  + Lab: {l['name']} ({l['status']})")
+    else:
+        # Keep location names up to date
+        if l.get("address"):
+            exists.address = l["address"]
+        if l.get("city"):
+            exists.city = l["city"]
+        print(f"  ~ Lab updated location: {l['name']}")
     else:
         print(f"  ~ Exists: {l['name']}")
 

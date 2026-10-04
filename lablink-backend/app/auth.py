@@ -1,9 +1,11 @@
 import os
+import re
 from datetime import datetime, timedelta
 from jose import JWTError, jwt
 from passlib.context import CryptContext
 from sqlalchemy.orm import Session
 from dotenv import load_dotenv
+from fastapi import HTTPException
 from . import models
 
 load_dotenv()
@@ -13,6 +15,43 @@ ALGORITHM = os.getenv("ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", 60))
 
 pwd_context = CryptContext(schemes=["pbkdf2_sha256"], deprecated="auto")
+
+ALLOWED_EMAIL_DOMAINS = ("gmail.com", "outlook.com", "yahoo.com", "icloud.com")
+PASSWORD_HINT = (
+    "Password must be at least 6 characters and include uppercase, lowercase, "
+    "a number, and a special character"
+)
+
+
+def is_allowed_email_domain(email: str) -> bool:
+    value = str(email or "").strip().lower()
+    if "@" not in value:
+        return False
+    domain = value.rsplit("@", 1)[-1]
+    return domain in ALLOWED_EMAIL_DOMAINS
+
+
+def require_allowed_email_domain(email: str) -> str:
+    value = str(email or "").strip().lower()
+    if not is_allowed_email_domain(value):
+        raise HTTPException(
+            status_code=400,
+            detail="Email must end with @gmail.com, @outlook.com, @yahoo.com, or @icloud.com",
+        )
+    return value
+
+
+def require_strong_password(password: str) -> str:
+    value = str(password or "")
+    if (
+        len(value) < 6
+        or not re.search(r"[A-Z]", value)
+        or not re.search(r"[a-z]", value)
+        or not re.search(r"[0-9]", value)
+        or not re.search(r"[^A-Za-z0-9]", value)
+    ):
+        raise HTTPException(status_code=400, detail=PASSWORD_HINT)
+    return value
 
 
 def verify_password(plain_password: str, password_hash: str) -> bool:
