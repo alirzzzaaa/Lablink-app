@@ -9,6 +9,7 @@ import AdminNavigator from "./AdminNavigator";
 
 export default function AppNavigator() {
   const { user, loading } = useAuth();
+  const role = String(user?.role || "").trim().toUpperCase();
 
   if (loading) {
     return (
@@ -19,9 +20,9 @@ export default function AppNavigator() {
   }
 
   if (!user) return <AuthNavigator />;
-  if (user.role === ROLES.STUDENT) return <StudentNavigator />;
-  if (user.role === ROLES.LAB) return <LabNavigator />;
-  if (user.role === ROLES.ADMIN) return <AdminNavigator />;
+  if (role === ROLES.STUDENT) return <StudentNavigator />;
+  if (role === ROLES.LAB) return <LabNavigator />;
+  if (role === ROLES.ADMIN) return <AdminNavigator />;
 
   return <AuthNavigator />;
 }

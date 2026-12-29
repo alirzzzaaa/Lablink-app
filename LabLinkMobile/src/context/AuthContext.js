@@ -34,9 +34,14 @@ export function AuthProvider({ children }) {
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
     });
 
+    const role = String(data?.role || "").trim().toUpperCase();
+    if (!data?.access_token || !["STUDENT", "LAB", "ADMIN"].includes(role)) {
+      throw new Error("Login succeeded, but the server returned an invalid account role.");
+    }
+
     return persist({
       token: data.access_token,
-      role: data.role,
+      role,
       full_name: data.full_name,
       email,
     });
