@@ -1,9 +1,7 @@
 import { Platform } from "react-native";
 
 /**
- * Release / no-cable: phone must reach this IP on the network.
- * Prefer laptop Mobile Hotspot (usually 192.168.137.1) if home Wi‑Fi blocks phone↔PC.
- * Same Wi‑Fi alternative: set to your laptop Wi‑Fi IPv4 from ipconfig (e.g. 192.168.1.33).
+ * Hotspot: Windows usually assigns 192.168.137.1 to the laptop's Wi-Fi Direct adapter.
  * USB debug only: USE_USB_REVERSE=true → 127.0.0.1 via adb reverse.
  */
 export const LAN_IP = "192.168.137.1";

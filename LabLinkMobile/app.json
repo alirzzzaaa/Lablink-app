@@ -2,7 +2,7 @@
   "expo": {
     "name": "LabLink",
     "slug": "lablinkMobile",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -19,6 +19,7 @@
         "backgroundColor": "#2B6CB0"
       },
       "package": "com.anonymous.lablinkMobile",
+      "versionCode": 3,
       "usesCleartextTraffic": true
     },
     "updates": {
@@ -38,7 +39,8 @@
           "backgroundColor": "#2B6CB0"
         }
       ],
-      "expo-sharing"
+      "expo-sharing",
+      "./plugins/withAndroidCleartextTraffic"
     ]
   }
 }
